@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трекер привычек</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Трекер привычек</h1>
+
+    <form id="habit-form" class="habit-form" novalidate>
+      <div class="form-row">
+        <label for="habit-name" class="visually-hidden">Название привычки</label>
+        <input
+          type="text"
+          id="habit-name"
+          name="habit-name"
+          placeholder="Например, пить воду"
+          maxlength="100"
+          autocomplete="off"
+        >
+        <button type="submit">Добавить</button>
+      </div>
+      <p id="habit-name-error" class="field-error" hidden></p>
+    </form>
+
+    <p id="empty-state" class="empty-state" hidden>
+      Пока нет ни одной привычки — добавьте первую выше.
+    </p>
+
+    <ul id="habit-list" class="habit-list"></ul>
+  </main>
+
+  <template id="habit-item-template">
+    <li class="habit-card" data-id="">
+      <span class="habit-name"></span>
+      <span class="habit-count"></span>
+      <div class="habit-actions">
+        <button type="button" class="btn-toggle" data-action="toggle">Выполнено</button>
+        <button type="button" class="btn-delete" data-action="delete">Удалить</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/logic.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
